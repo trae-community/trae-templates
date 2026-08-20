@@ -23,7 +23,6 @@ async function callClaude(prompt: string, useSonnet = false): Promise<string> {
     prompt,
     options: {
       model,
-      maxTokens: 4096,
       maxThinkingTokens: 0,  // Disable extended thinking
       systemPrompt: 'Write concise, factual summaries. Output ONLY the summary - no preamble, no "Here is", no "I will". Your output will be indexed directly.'
     }

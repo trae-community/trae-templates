@@ -93,7 +93,7 @@ export async function searchConversations(
       LIMIT ?
     `);
 
-    const textResults = textStmt.all(`%${query}%`, `%${query}%`, limit);
+    const textResults = textStmt.all(`%${query}%`, `%${query}%`, limit) as Array<{ id: string } & Record<string, unknown>>;
 
     if (mode === 'both') {
       // Merge and deduplicate by ID

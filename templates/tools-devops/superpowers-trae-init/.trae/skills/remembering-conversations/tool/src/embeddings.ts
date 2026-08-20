@@ -1,6 +1,8 @@
-import { pipeline, Pipeline } from '@xenova/transformers';
+import { pipeline } from '@huggingface/transformers';
 
-let embeddingPipeline: Pipeline | null = null;
+type EmbeddingPipeline = Awaited<ReturnType<typeof pipeline<'feature-extraction'>>>;
+
+let embeddingPipeline: EmbeddingPipeline | null = null;
 
 export async function initEmbeddings(): Promise<void> {
   if (!embeddingPipeline) {

@@ -1,21 +1,27 @@
 {
   "name": "conversation-search",
   "version": "1.0.0",
-  "description": "",
+  "description": "Local TypeScript/SQLite conversation archive and search helper shipped with Superpowers for TRAE",
   "main": "index.js",
   "scripts": {
-    "index": "./index-conversations",
-    "search": "./search-conversations",
+    "index": "bash ./index-conversations",
+    "search": "bash ./search-conversations",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "verify": "npm run typecheck && npm test",
     "test:watch": "vitest"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "trae",
+    "conversation-search",
+    "sqlite"
+  ],
+  "author": "obra/superpowers contributors and Superpowers for TRAE adapters",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "^0.1.9",
-    "@xenova/transformers": "^2.17.2",
+    "@huggingface/transformers": "^4.2.0",
     "better-sqlite3": "^12.4.1",
     "sqlite-vec": "^0.1.7-alpha.2"
   },
@@ -24,6 +30,11 @@
     "@types/node": "^24.7.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^3.2.6"
+  },
+  "overrides": {
+    "adm-zip": "^0.6.0",
+    "sharp": "^0.35.3",
+    "vite": "^6.4.3"
   }
 }

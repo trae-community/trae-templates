@@ -1,48 +1,68 @@
 # Superpowers for TRAE 初始化模板
 
-一份用于在 TRAE 项目中启用严格 Superpowers 工作流的最小初始化模板。
+一份可复用的项目级模板，用于把适配后的 Superpowers 规则和 skills 接入 TRAE 工作流。
 
-[English](./TEMPLATE_README.md)
+[English](./README.md)
 
-## 模板包含内容
+> 这是非官方适配版本，不代表 `obra/superpowers` 或 TRAE 官方发布、背书。
 
-- `.trae/rules/superpowers.md`
-- `.trae/skills/`
-- 必需项目记忆的激活说明
-- 指向 `obra/superpowers` 的合法归属说明
+## 包含内容
 
-## 模板用途
-
-这个模板适合希望快速初始化 `.trae` 目录的 TRAE 用户。复制后即可获得已经完成 `rule + skill` 初始化的工作流基础。
-
-本模板改造自 [obra/superpowers](https://github.com/obra/superpowers)，并针对 TRAE 的使用方式做了裁剪、整理和重新打包。
+- `.trae/rules/superpowers.md`：启用 `alwaysApply`，保留迁移起点的铁律和 TRAE 工具映射。
+- `.trae/skills/`：31 个平铺、可由 TRAE 发现的 skills。
+- `state/core-memory-seed.md`：规范的 project 级记忆载荷，以及写入/回读提示。
+- `scripts/`：安全安装、模板打包和可重复验证命令。
+- `LICENSE`、`NOTICE.md`、`UPSTREAM.md`：上游 MIT 归属和精确导入快照。
+- `remembering-conversations/tool` 下可选的本地 TypeScript/SQLite 会话辅助工具。
 
 ## 快速开始
 
-1. 将模板中的 `.trae` 目录复制到你的项目根目录。
-2. 使用 TRAE 打开项目。
-3. 手动添加推荐的项目级核心记忆。
-4. 新开一个会话，让 TRAE 载入这套 rule 与 skill。
+在本模板目录中运行：
 
-## 必需记忆激活
-
-模板无法替用户自动写入运行时记忆，请手动添加以下 `project` 级核心记忆：
-
-```text
-请使用 manage_core_memory 工具，在 project 级别添加一条核心记忆。
-标题：Superpowers 严格工作流约束
-关键词：superpowers|workflow|tdd|debugging|skills
-内容：
-本项目严格遵循 obra/superpowers 敏捷开发方法论。
-
-1. 绝对禁令：严禁未经设计直接写代码，必须严格执行 brainstorming -> using-git-worktrees -> writing-plans -> test-driven-development -> code-review -> finish-branch 的生命周期闭环。
-2. 调试红线：Debug 时绝对禁止猜测，遇到报错必须强制调用 systematic-debugging 技能进行四阶段根因排查。
-3. 技能触发：所有的技能调用必须通过内置的 Skill 工具（如 Skill(name="brainstorming")）真实执行，严禁仅在对话中口头敷衍或解释。
-4. 认知破局：遇到架构冲突、无法定位的死 Bug 或解题卡壳，必须主动使用 problem-solving 类技能（如 when-stuck）来打破僵局。
+```bash
+./scripts/install.sh /path/to/your/project
 ```
 
-## 归属说明
+默认模式会保留已有文件和自定义 skill。只有明确希望覆盖同名文件时才使用：
 
-- 上游项目：`obra/superpowers`
-- 上游许可证：MIT
-- 本模板是面向 TRAE 的适配版本，不代表上游官方发布或背书
+```bash
+./scripts/install.sh --force /path/to/your/project
+```
+
+也可以手动把 `.trae/rules` 和 `.trae/skills` 合并到目标项目的 `.trae/` 目录。
+
+## 激活 project 级核心记忆
+
+Git 模板无法直接修改 TRAE 运行时记忆。请在 **TRAE 中打开目标项目根目录**，复制 [`state/core-memory-seed.md`](./state/core-memory-seed.md) 中的 `Activation Prompt`，要求 Agent 使用 `manage_core_memory`。
+
+验收必须同时满足：
+
+- scope 为 `project`；
+- 标题为 `Superpowers 严格工作流约束`；
+- 关键词和完整内容与种子一致；
+- 在新的 TRAE 会话中按同标题回读成功。
+
+如果当前环境没有 `manage_core_memory`，应明确报告“尚未激活”，不能把种子文件当成运行时记忆证据。
+
+## 构建与验证
+
+```bash
+npm ci --prefix .trae/skills/remembering-conversations/tool
+./scripts/verify.sh
+./scripts/build-release.sh v1.0.0 dist
+```
+
+发布命令会生成确定性的 `tar.gz` 和 `SHA256SUMS`。
+
+该门禁检查目录结构、规则/skill 元数据、shell 语法、TypeScript 类型、21 个离线单元测试、依赖审计、干净打包、临时项目安装和 Git 卫生。
+
+## 可选会话辅助工具
+
+该工具保留了历史 Claude Code JSONL 输入格式和 Anthropic 摘要边界。TRAE 规则与 skills 不依赖它，它也不替代 `manage_core_memory`。本地归档和 SQLite 数据默认位于 `~/.config/superpowers/`，绝不能提交到仓库。
+
+## 来源与归属
+
+- 独立发布仓库：[`incactererande/superpowers-trae@v1.0.0`](https://github.com/incactererande/superpowers-trae/tree/v1.0.0)
+- 主要上游：[`obra/superpowers`](https://github.com/obra/superpowers)
+- 历史 skills 导入快照：[`obra/superpowers-skills@cdcd624`](https://github.com/obra/superpowers-skills/commit/cdcd624ad3fd8026deb692e565351854569798dd)
+- 许可证：MIT；详见 [`LICENSE`](./LICENSE)、[`NOTICE.md`](./NOTICE.md) 和 [`UPSTREAM.md`](./UPSTREAM.md)。
