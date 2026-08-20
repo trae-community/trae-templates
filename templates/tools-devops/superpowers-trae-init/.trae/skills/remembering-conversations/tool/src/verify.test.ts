@@ -1,10 +1,21 @@
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { verifyIndex, repairIndex, VerificationResult } from './verify.js';
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
 import { initDatabase, insertExchange } from './db.js';
 import { ConversationExchange } from './types.js';
+
+// Repair tests exercise archive/database behavior. Keep them deterministic and
+// offline by replacing the two external model boundaries with stable fakes.
+vi.mock('./embeddings.js', () => ({
+  initEmbeddings: vi.fn(async () => undefined),
+  generateExchangeEmbedding: vi.fn(async () => new Array(384).fill(0.1))
+}));
+
+vi.mock('./summarizer.js', () => ({
+  summarizeConversation: vi.fn(async () => 'Deterministic test summary')
+}));
 
 describe('verifyIndex', () => {
   const testDir = path.join(os.tmpdir(), 'conversation-search-test-' + Date.now());

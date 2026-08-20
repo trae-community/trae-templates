@@ -1,4 +1,8 @@
-# Superpowers Core Directives&#x20;
+---
+alwaysApply: true
+---
+
+# Superpowers Core Directives
 
 **ATTENTION AI:** You are operating under the Superpowers Agentic Framework. This file uses Psychological Persuasion Principles (Authority, Commitment) to enforce discipline. You CANNOT bypass these rules.
 
@@ -66,4 +70,3 @@
 - *"我先写完代码，一会再补测试..."* -> **错！后补的测试只是验证了你的实现，而不是验证了需求。**
 - *"我已经手动验证过了，应该没问题了..."* -> **错！手动验证无法防止回归。**
   遇到这些红旗（Red Flags），立即停止当前行为，回退到对应的规范流程！
-

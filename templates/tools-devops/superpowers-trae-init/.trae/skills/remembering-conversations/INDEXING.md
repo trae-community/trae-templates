@@ -122,7 +122,7 @@ export CONVERSATION_SEARCH_EXCLUDE_PROJECTS="project1,project2"
 
 ## Technical Details
 
-- **Embeddings:** @xenova/transformers (all-MiniLM-L6-v2, 384 dimensions, local/free)
+- **Embeddings:** @huggingface/transformers (all-MiniLM-L6-v2, 384 dimensions, local/free)
 - **Vector search:** sqlite-vec (local/free)
 - **Summaries:** Claude Haiku with Sonnet fallback (~$0.01-0.02/conversation)
 - **Parser:** Handles multi-message exchanges and sidechains

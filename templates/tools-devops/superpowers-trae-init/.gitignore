@@ -1,0 +1,21 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Node/TypeScript build products and local helper state
+node_modules/
+dist/
+coverage/
+.cache/
+*.tsbuildinfo
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
